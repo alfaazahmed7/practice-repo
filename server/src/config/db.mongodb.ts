@@ -1,6 +1,6 @@
 import mongoose from 'mongoose';
 
-export const connectToDatabase = async () => {
+export const connectToMongodb = async () => {
     try {
         const mongoUri = process.env.MONGODB_URI;
         if (!mongoUri) {

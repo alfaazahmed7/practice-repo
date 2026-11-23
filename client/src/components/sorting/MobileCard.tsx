@@ -60,16 +60,14 @@ export default function MobileCard({ mobile }: MobileCardProps) {
                     ₹{price.toLocaleString("en-IN")}
                 </span>
                 <span
-                    className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ${
-                        inStock
+                    className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ${inStock
                             ? "bg-emerald-400/10 text-emerald-300"
                             : "bg-rose-400/10 text-rose-300"
-                    }`}
+                        }`}
                 >
                     <span
-                        className={`h-1.5 w-1.5 rounded-full ${
-                            inStock ? "bg-emerald-400" : "bg-rose-400"
-                        }`}
+                        className={`h-1.5 w-1.5 rounded-full ${inStock ? "bg-emerald-400" : "bg-rose-400"
+                            }`}
                     />
                     {inStock ? "In Stock" : "Out of Stock"}
                 </span>

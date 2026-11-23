@@ -1,4 +1,4 @@
-import { Mobile } from "@/types/Mobile"
+import { Mobile } from "@/types/Mobile";
 
 const baseUrl = process.env.NEXT_SERVER_URL;
 
@@ -37,6 +37,3 @@ export const getMobilesData = async (queryString: string): Promise<GetMobilesRes
         );
     }
 }
-
-// : Promise<GetMobilesResponse> -> "This async function will eventually give me a GetMobilesResponse." (generics)
-// data: GetMobilesResponse -> "data should be treated as a GetMobilesResponse."

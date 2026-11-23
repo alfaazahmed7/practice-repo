@@ -11,6 +11,12 @@ type Card = {
 // Add the next 19 objects here and they will appear automatically in the grid.
 const cards: Card[] = [
     {
+        tag: 'Auth',
+        heading: 'Authentication',
+        description: 'Practicing complete authentication with refresh token, session, and logout from all devices',
+        href: '/auth/sign-in'
+    },
+    {
         tag: "Sorting",
         heading: "Sorting Related Practice",
         description:

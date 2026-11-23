@@ -161,3 +161,8 @@ limit() controls how many documents are returned.
 // Parses the JSON string into a JavaScript object.
 // Attaches it to req.body.
 // Effect: In your route handlers, req.body will contain the parsed JSON object instead of undefined.
+
+9. server.ts
+// app.listen(PORT, () => { ... })
+// What it does: Starts the HTTP server so it can accept incoming requests.
+// app.listen(PORT, ...) — Tells Express to bind to a network port (e.g., 3000) and start listening for HTTP traffic. Before this runs, your app object is configured but not actually serving anything.

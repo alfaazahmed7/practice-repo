@@ -17,7 +17,6 @@ const SortingPage = async ({ searchParams }: PageProps) => {
 
     const queryString = new URLSearchParams(params as Record<string, string>).toString();
     const mobiles = await getMobilesData(queryString);
-    console.log(mobiles, 'mobiles');
 
     return <SortingView mobilesData={mobiles} params={params} />;
 };

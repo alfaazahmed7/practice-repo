@@ -1,9 +1,9 @@
 import { Mobile } from "@/types/Mobile";
-import MobileCard from "./MobileCard";
-import MobileToolbar from "./MobileToolbar";
-import MobilePagination from "./MobilePagination";
 import Link from "next/link";
 import { FiArrowLeft, FiSmartphone } from "react-icons/fi";
+import MobileCard from "./MobileCard";
+import MobilePagination from "./MobilePagination";
+import MobileToolbar from "./MobileToolbar";
 
 type SortingViewProps = {
     params: {

@@ -10,3 +10,7 @@ interface IUser {
 
 name: string means the property is required in TypeScript.
 name?: string means the property is optional in TypeScript
+
+2. mobile services
+// : Promise<GetMobilesResponse> -> "This async function will eventually give me a GetMobilesResponse." (generics)
+// data: GetMobilesResponse -> "data should be treated as a GetMobilesResponse."

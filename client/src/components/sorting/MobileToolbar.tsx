@@ -1,8 +1,8 @@
 'use client'
 
-import { Mobile } from "@/types/Mobile";
+import { Mobile } from "@/types/mobile";
 import { useRouter, useSearchParams } from "next/navigation";
-import { FiSearch, FiRefreshCw } from "react-icons/fi";
+import { FiRefreshCw, FiSearch } from "react-icons/fi";
 
 interface MobileProps {
     initialMobiles: Mobile[]
