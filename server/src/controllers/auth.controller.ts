@@ -60,9 +60,9 @@ export const registerUser = async (req: Request, res: Response) => {
 
         res.cookie('refreshToken', refreshToken, {
             httpOnly: true,
-            secure: true,
+            secure: process.env.NODE_ENV === 'production',
             sameSite: 'strict',
-            maxAge: 7 * 24 * 60 * 1000 // 7 days
+            maxAge: 7 * 24 * 60 * 60 * 1000 // 7 days
         });
 
         res.status(201).json({
@@ -132,9 +132,9 @@ export const loginUser = async (req: Request, res: Response) => {
 
         res.cookie('refreshToken', refreshToken, {
             httpOnly: true,
-            secure: true,
+            secure: process.env.NODE_ENV === 'production',
             sameSite: 'strict',
-            maxAge: 7 * 24 * 60 * 1000 // 7 days
+            maxAge: 7 * 24 * 60 * 60 * 1000 // 7 days
         });
 
         res.status(200).json({
@@ -259,9 +259,9 @@ export const refreshToken = async (req: Request, res: Response) => {
 
         res.cookie('refreshToken', newRefreshToken, {
             httpOnly: true,
-            secure: true,
+            secure: process.env.NODE_ENV === 'production',
             sameSite: 'strict',
-            maxAge: 7 * 24 * 60 * 1000 // 7d
+            maxAge: 7 * 24 * 60 * 60 * 1000 // 7 days
         });
 
         res.status(200).json({
@@ -296,7 +296,6 @@ export const logoutUser = async (req: Request, res: Response) => {
             refreshTokenHash,
             revoked: false
         });
-        console.log(session, 'session');
 
         if (!session) {
             return res.status(400).json({

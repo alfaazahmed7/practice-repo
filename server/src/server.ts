@@ -1,3 +1,5 @@
+import 'dotenv/config';
+
 import app from "./app.js";
 import { connectToMongodb } from "./config/db.mongodb.js";
 import pool from "./config/db.postgresql.js";

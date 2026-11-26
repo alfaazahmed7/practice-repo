@@ -1,6 +1,6 @@
-import { Mobile } from "@/types/Mobile";
+import { Mobile } from "@/types/mobile";
 
-const baseUrl = process.env.NEXT_SERVER_URL;
+const baseUrl = process.env.NEXT_PUBLIC_SERVER_URL;
 
 interface GetMobilesResponse {
     success: boolean,

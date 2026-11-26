@@ -1,11 +1,18 @@
-import { login, loginUserData, registerUserData, registration } from "@/types/auth";
+import { login, loginUserData, logoutResponse, registerUserData, registration } from "@/types/auth";
+
+const baseUrl = process.env.NEXT_PUBLIC_SERVER_URL;
 
 export const registerUser = async (registrationData: registerUserData): Promise<registration> => {
-    const res = await fetch('/api/auth/register', {
+    if (!baseUrl) {
+        throw new Error('NEXT_PUBLIC_SERVER_URL is not configured!');
+    }
+
+    const res = await fetch(`${baseUrl}/api/n/auth/register`, {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
         },
+        credentials: 'include',
         body: JSON.stringify(registrationData)
     });
 
@@ -19,11 +26,16 @@ export const registerUser = async (registrationData: registerUserData): Promise<
 }
 
 export const loginUser = async (loginData: loginUserData): Promise<login> => {
-    const res = await fetch('/api/auth/login', {
+    if (!baseUrl) {
+        throw new Error('NEXT_PUBLIC_SERVER_URL is not configured!');
+    }
+
+    const res = await fetch(`${baseUrl}/api/n/auth/login`, {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json'
         },
+        credentials: 'include',
         body: JSON.stringify(loginData)
     });
 
@@ -31,6 +43,20 @@ export const loginUser = async (loginData: loginUserData): Promise<login> => {
 
     if (!res.ok) {
         throw new Error('Login failed');
+    }
+
+    return data;
+}
+
+export const logoutUser = async (): Promise<logoutResponse> => {
+    const res = await fetch(`${baseUrl}/api/n/auth/logout`, {
+        credentials: 'include'
+    });
+
+    const data = await res.json();
+
+    if (!res.ok) {
+        throw new Error('Logut failed');
     }
 
     return data;

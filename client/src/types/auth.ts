@@ -5,7 +5,7 @@ export interface registerUserData {
 }
 
 export interface loginUserData {
-    name: string,
+    email: string,
     password: string
 }
 
@@ -25,4 +25,16 @@ export interface login {
         email: string
     },
     accessToken: string
+}
+
+export interface getMeResponse {
+    message: string,
+    user: {
+        name: string,
+        email: string
+    }
+}
+
+export interface logoutResponse {
+    message: string
 }

@@ -1,0 +1,9 @@
+1. ! -> Non-null Assertion Operator
+"I'm sure this value is not null or `undefined. Don't show me an error."
+
+2. server.ts error
+Your environment variables are being injected by tsx/your environment loader, but your PostgreSQL module is evaluated before that injection happens.
+ES module imports are evaluated before the main module's body executes.
+That's the problem!
+
+solution -> import 'dotenv/config'; to server.ts file
