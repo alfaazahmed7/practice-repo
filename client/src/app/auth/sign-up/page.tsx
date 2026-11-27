@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { registerUser } from '@/services/auth.services';
-// import { useRouter } from 'next/router';
+import { useRouter } from 'next/navigation';
 
 const SignUpPage = () => {
     const [formData, setFormData] = useState({ name: '', email: '', password: '' });
@@ -11,7 +11,7 @@ const SignUpPage = () => {
     const [error, setError] = useState('');
     const [success, setSuccess] = useState('');
 
-    // const router = useRouter();
+    const router = useRouter();
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const { name, value } = e.target;
@@ -26,7 +26,7 @@ const SignUpPage = () => {
 
         try {
             const user = await registerUser(formData);
-            // router.push('/sign-in');
+            router.push('/sign-in');
             setSuccess('Account created successfully!');
             setFormData({ name: '', email: '', password: '' });
         } catch (err: any) {

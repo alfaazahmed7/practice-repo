@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { loginUser } from '@/services/auth.services';
-// import { useRouter } from 'next/router';
+import { useRouter } from 'next/navigation';
 
 const SignInPage = () => {
     const [formData, setFormData] = useState({ email: '', password: '' });
@@ -11,7 +11,7 @@ const SignInPage = () => {
     const [error, setError] = useState('');
     const [success, setSuccess] = useState('');
 
-    // const router = useRouter();
+    const router = useRouter();
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const { name, value } = e.target;
@@ -26,7 +26,7 @@ const SignInPage = () => {
 
         try {
             const user = await loginUser(formData);
-            // router.push('/authenticated/page.tsx');
+            router.push('/auth/authenticated');
             setSuccess('Logged in successfully!');
             setFormData({ email: '', password: '' });
         } catch (err: any) {

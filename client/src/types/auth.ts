@@ -28,6 +28,7 @@ export interface login {
 }
 
 export interface getMeResponse {
+    success: true,
     message: string,
     user: {
         name: string,

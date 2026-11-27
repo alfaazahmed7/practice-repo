@@ -1,3 +1,4 @@
+import { getMe } from "@/services/auth.server.services";
 import Link from "next/link";
 
 type Card = {
@@ -7,25 +8,36 @@ type Card = {
     href: string;
 };
 
-// This will hold up to 20 cards. Only the first one is filled for now.
-// Add the next 19 objects here and they will appear automatically in the grid.
-const cards: Card[] = [
-    {
-        tag: 'Auth',
-        heading: 'Authentication',
-        description: 'Practicing complete authentication with refresh token, session, and logout from all devices',
-        href: '/auth/sign-in'
-    },
-    {
-        tag: "Sorting",
-        heading: "Sorting Related Practice",
-        description:
-            'Practicing sorting, searching, and filtering algorithms in code. Working through bubble, selection, insertion, merge, and quick sort with hands-on problems.',
-        href: "/sorting",
-    },
-];
+export default async function MainPage() {
+    let isAuthenticated = false
+    try {
+        const authenticate = await getMe();
+        isAuthenticated = authenticate.success;
+    }
+    catch (error) {
+        isAuthenticated = false;
+    }
 
-export default function MainPage() {
+    const isAuthHref = isAuthenticated ? '/auth/authenticated' : '/auth/sign-in';
+
+    // This will hold up to 20 cards. Only the first one is filled for now.
+    // Add the next 19 objects here and they will appear automatically in the grid.
+    const cards: Card[] = [
+        {
+            tag: 'Auth',
+            heading: 'Authentication',
+            description: 'Practicing complete authentication with refresh token, session, and logout from all devices',
+            href: isAuthHref
+        },
+        {
+            tag: "Sorting",
+            heading: "Sorting Related Practice",
+            description:
+                'Practicing sorting, searching, and filtering algorithms in code. Working through bubble, selection, insertion, merge, and quick sort with hands-on problems.',
+            href: "/sorting",
+        },
+    ];
+
     return (
         <main className="min-h-screen bg-gradient-to-br from-indigo-950 via-purple-900 to-fuchsia-950 px-6 py-16 sm:px-10 lg:px-16">
             <header className="mx-auto mb-14 max-w-5xl text-center">

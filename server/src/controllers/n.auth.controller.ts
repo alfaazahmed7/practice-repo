@@ -161,6 +161,7 @@ export const getMe = async (req: Request, res: Response) => {
         const user = result.rows[0];
 
         res.status(200).json({
+            success: true,
             message: 'User fetched successfully',
             user: {
                 name: user.name,
