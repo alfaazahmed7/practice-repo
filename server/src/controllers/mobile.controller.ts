@@ -86,7 +86,3 @@ export const getMobiles = async (
         });
     }
 }
-
-// notes:
-// 1. Math.max(1, ...) prevents page numbers below 1.
-// 2. The Math.min(50, ...) prevents someone from requesting an excessively large number of products per page.

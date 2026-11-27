@@ -166,3 +166,7 @@ limit() controls how many documents are returned.
 // app.listen(PORT, () => { ... })
 // What it does: Starts the HTTP server so it can accept incoming requests.
 // app.listen(PORT, ...) — Tells Express to bind to a network port (e.g., 3000) and start listening for HTTP traffic. Before this runs, your app object is configured but not actually serving anything.
+
+10. // notes:
+// 1. Math.max(1, ...) prevents page numbers below 1.
+// 2. The Math.min(50, ...) prevents someone from requesting an excessively large number of products per page.

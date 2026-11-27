@@ -20,10 +20,12 @@ app.get('/', (req, res) => {
 import mobileRoutes from './routes/mobile.routes.js';
 import authRoutes from './routes/auth.routes.js';
 import nauthRoutes from './routes/n.auth.routes.js';
+import laptopRoutes from './routes/laptop.routes.js';
 
 // routes
 app.use('/api', mobileRoutes);
 app.use('/api', authRoutes);
 app.use('/api/n', nauthRoutes);
+app.use('/api', laptopRoutes)
 
 export default app;
