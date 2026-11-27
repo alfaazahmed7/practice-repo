@@ -1,0 +1,16 @@
+1. data-types -> DECIMAL
+CREATE TABLE laptop (
+    laptop_id SERIAL PRIMARY KEY,
+    laptop_name VARCHAR(100),
+    brand VARCHAR(50),
+    price DECIMAL(10, 2)
+);
+
+Understanding DECIMAL(10, 2)
+- 10 = Maximum total number of digits.
+- 2 = Number of digits after the decimal point.
+
+2. DEFAULT
+id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+DEFAULT tells PostgreSQL to generate a UUID automatically when you don't provide one.
+

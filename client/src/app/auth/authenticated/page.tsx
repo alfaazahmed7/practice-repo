@@ -1,4 +1,5 @@
 import { LogoutButton } from '@/components/auth/logout-button';
+import BacktohomeBtn from '@/components/ui/backtohome-btn';
 import { getMe } from '@/services/auth.server.services';
 
 const AuthenticatedPage = async () => {
@@ -34,6 +35,10 @@ const AuthenticatedPage = async () => {
                     </p>
                     <LogoutButton />
                 </div>
+            </div>
+
+            <div className='mt-10'>
+                <BacktohomeBtn />
             </div>
         </main>
     );

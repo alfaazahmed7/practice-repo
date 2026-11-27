@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { loginUser } from '@/services/auth.services';
 import { useRouter } from 'next/navigation';
+import BacktohomeBtn from '@/components/ui/backtohome-btn';
 
 const SignInPage = () => {
     const [formData, setFormData] = useState({ email: '', password: '' });
@@ -110,6 +111,10 @@ const SignInPage = () => {
                         Sign up
                     </Link>
                 </p>
+            </div>
+
+            <div className='mt-10'>
+                <BacktohomeBtn />
             </div>
         </main>
     );

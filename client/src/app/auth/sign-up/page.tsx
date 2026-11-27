@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { registerUser } from '@/services/auth.services';
 import { useRouter } from 'next/navigation';
+import BacktohomeBtn from '@/components/ui/backtohome-btn';
 
 const SignUpPage = () => {
     const [formData, setFormData] = useState({ name: '', email: '', password: '' });
@@ -26,7 +27,7 @@ const SignUpPage = () => {
 
         try {
             const user = await registerUser(formData);
-            router.push('/sign-in');
+            router.push('/auth/sign-in');
             setSuccess('Account created successfully!');
             setFormData({ name: '', email: '', password: '' });
         } catch (err: any) {
@@ -126,6 +127,10 @@ const SignUpPage = () => {
                         Sign in
                     </Link>
                 </p>
+            </div>
+
+            <div className='mt-10'>
+                <BacktohomeBtn />
             </div>
         </main>
     );

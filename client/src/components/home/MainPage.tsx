@@ -36,6 +36,12 @@ export default async function MainPage() {
                 'Practicing sorting, searching, and filtering algorithms in code. Working through bubble, selection, insertion, merge, and quick sort with hands-on problems.',
             href: "/sorting",
         },
+        {
+            tag: 'PostgreSQL',
+            heading: 'PostgreSQL Practice',
+            description: 'Practing PostgreSQL queries to understand how PostgreSQL work properly.',
+            href: '/laptop-dashboard/overview'
+        }
     ];
 
     return (
