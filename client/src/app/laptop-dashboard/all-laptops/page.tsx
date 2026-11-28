@@ -3,8 +3,16 @@ import Toolbar from '@/components/laptop-dashboard/all-laptops/Toolbar';
 import LaptopCard from '@/components/laptop-dashboard/all-laptops/LaptopCard';
 import Pagination from '@/components/laptop-dashboard/all-laptops/Pagination';
 
-const MyLaptopsPage = async () => {
-    const laptops = (await getAllLaptops()).laptops;
+interface PageProps {
+    searchParams: Promise<{
+        search?: string
+    }>
+}
+
+const MyLaptopsPage = async ({ searchParams }: PageProps) => {
+    const params = await searchParams;
+    const queryString = new URLSearchParams(params as Record<string, string>).toString();
+    const laptops = (await getAllLaptops(queryString)).laptops;
 
     return (
         <div className="mx-auto max-w-7xl space-y-6">

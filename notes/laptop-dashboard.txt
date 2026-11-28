@@ -16,3 +16,44 @@ DEFAULT tells PostgreSQL to generate a UUID automatically when you don't provide
 
 3. What does credentials: 'include' do?
 This tells your backend to allow credentialed cross-origin requests from your specified frontend origin.
+
+4. TypeScript instanceof
+In TypeScript, instanceof is an operator used to check whether an object is an instance of a particular class. We use it to check the actual class/type of an object at runtime.
+
+5. TypeScript Record
+
+RECORD IN TYPESCRIPT
+
+- Record is a TypeScript utility type.
+- It defines the type of an object's keys and values.
+
+Syntax:
+Record<Keys, ValueType>
+
+Example:
+
+type LaptopPrices = Record<string, number>;
+
+const laptops: LaptopPrices = {
+  dell: 75000,
+  hp: 65000,
+  lenovo: 80000
+};
+
+Explanation:
+- string -> Keys must be strings.
+- number -> All values must be numbers.
+
+Record with specific keys:
+
+type Roles = Record<"admin" | "user", boolean>;
+
+- Only admin and user keys are allowed.
+- Both keys are required.
+- Both values must be boolean.
+
+Remember:
+Record<KeyType, ValueType> = Defines the types of object keys and values.
+
+When to use:
+When you need an object where multiple keys follow the same value type.

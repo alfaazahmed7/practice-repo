@@ -92,7 +92,7 @@ export default function LDashboardSidebar() {
             </div>
 
             {/* Desktop sidebar */}
-            <aside className="hidden md:flex md:w-64 lg:w-72 md:flex-col md:border-r md:border-white/10 md:bg-white/5 md:backdrop-blur-md">
+            <aside className="hidden md:flex md:w-64 lg:w-72 md:shrink-0 md:self-start md:sticky md:top-0 md:h-screen md:flex-col md:overflow-y-auto md:border-r md:border-white/10 md:bg-white/5 md:backdrop-blur-md">
                 <div className="p-6">{branding}</div>
                 {renderNav()}
                 <div className="border-t border-white/10 p-4">
