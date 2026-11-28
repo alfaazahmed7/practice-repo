@@ -13,6 +13,7 @@ import {
     FiX,
 } from 'react-icons/fi';
 import { IoMdAdd } from 'react-icons/io';
+import { IoLaptop } from 'react-icons/io5';
 import { MdRateReview } from 'react-icons/md';
 import { PiLaptopBold } from 'react-icons/pi';
 
@@ -25,7 +26,8 @@ type NavItem = {
 const navItems: NavItem[] = [
     { label: 'Overview', href: '/laptop-dashboard/overview', icon: FiHome },
     { label: 'Add Laptop', href: '/laptop-dashboard/add-laptop', icon: IoMdAdd },
-    { label: 'My Laptops', href: '/laptop-dashboard/my-laptops', icon: PiLaptopBold },
+    { label: 'All Laptops', href: '/laptop-dashboard/all-laptops', icon: PiLaptopBold },
+    { label: 'My Laptops', href: '/laptop-dashboard/my-laptops', icon: IoLaptop },
     { label: 'My Reviews', href: '/laptop-dashboard/my-reviews', icon: MdRateReview  },
     { label: 'Saved Laptops', href: '/laptop-dashboard/saved-laptops', icon: CiSaveDown2 },
     { label: 'Profile', href: '/laptop-dashboard/profile', icon: CgProfile },

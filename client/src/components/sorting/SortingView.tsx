@@ -1,4 +1,4 @@
-import { Mobile } from "@/types/Mobile";
+import { Mobile } from "@/types/mobile";
 import Link from "next/link";
 import { FiArrowLeft, FiSmartphone } from "react-icons/fi";
 import MobileCard from "./MobileCard";

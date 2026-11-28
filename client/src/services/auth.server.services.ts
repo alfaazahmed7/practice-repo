@@ -1,4 +1,4 @@
-import { getToken } from "@/lib/auth";
+import { getToken } from "@/lib/getToken";
 import { getMeResponse } from "@/types/auth";
 
 const baseUrl = process.env.NEXT_PUBLIC_SERVER_URL;

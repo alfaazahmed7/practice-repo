@@ -1,0 +1,29 @@
+export interface Laptop {
+    id: string,
+    name: string,
+    slug: string,
+    brand: string,
+    model: string,
+    price: number,
+    processor: string,
+    ram: number,
+    storage: string,
+    gpu: string,
+    display: string,
+    refresh_rate: number,
+    battery: string,
+    weight: number,
+    operating_system: string,
+    description: string,
+    stock: number | null,
+    rating: number | null,
+    category: string,
+    is_featured: boolean,
+    created_at: string,
+    updated_at: string
+}
+
+export interface LaptopsResponse {
+    message: string,
+    laptops: Laptop[]
+}

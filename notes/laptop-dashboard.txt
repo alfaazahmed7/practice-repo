@@ -14,3 +14,5 @@ Understanding DECIMAL(10, 2)
 id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
 DEFAULT tells PostgreSQL to generate a UUID automatically when you don't provide one.
 
+3. What does credentials: 'include' do?
+This tells your backend to allow credentialed cross-origin requests from your specified frontend origin.
