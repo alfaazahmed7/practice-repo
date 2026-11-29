@@ -26,7 +26,15 @@ export interface Laptop {
 export interface LaptopsResponse {
     message: string,
     laptops: Laptop[],
-    filters: LaptopFilters
+    filters: LaptopFilters,
+    pagination: {
+        currentPage: number;
+        pageSize: number;
+        totalLaptops: number;
+        totalPages: number;
+        hasNextPage: boolean;
+        hasPreviousPage: boolean;
+    };
 }
 
 export interface LaptopFilters {

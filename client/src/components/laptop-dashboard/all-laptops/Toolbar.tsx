@@ -37,6 +37,8 @@ export default function Toolbar({ filters }: ToolbarProps) {
             current.set(key, value);
         }
 
+        current.delete('page');
+
         router.push(`/laptop-dashboard/all-laptops?${current.toString()}`);
     }
 

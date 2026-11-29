@@ -5,17 +5,25 @@ import Pagination from '@/components/laptop-dashboard/all-laptops/Pagination';
 
 interface PageProps {
     searchParams: Promise<{
-        search?: string
+        search?: string,
+        sort?: string,
+        brand?: string,
+        category?: string,
+        price?: string,
+        ram?: string,
+        page?: string,
+        limit?: string
     }>
 }
 
 const MyLaptopsPage = async ({ searchParams }: PageProps) => {
     const params = await searchParams;
     const queryString = new URLSearchParams(params as Record<string, string>).toString();
-    
+
     const laptops = (await getAllLaptops(queryString)).laptops;
     const filters = (await getAllLaptops(queryString)).filters;
-    console.log(filters.rams);
+    const pagination = (await getAllLaptops(queryString)).pagination;
+    console.log(pagination);
 
     return (
         <div className="mx-auto max-w-7xl space-y-6">
@@ -51,7 +59,9 @@ const MyLaptopsPage = async ({ searchParams }: PageProps) => {
                 </section>
             </div>
 
-            <Pagination totalItems={laptops.length} pageSize={9} />
+            <Pagination
+                pagination={pagination}
+            />
         </div>
     );
 };

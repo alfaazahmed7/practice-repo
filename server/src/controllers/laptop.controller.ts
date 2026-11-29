@@ -3,7 +3,7 @@ import pool from "../config/db.postgresql.js"
 
 export const getAllLaptops = async (req: Request, res: Response) => {
     try {
-        const { q, sort, order, brand, category, price, ram } = req.query;
+        const { q, sort, order, brand, category, price, ram, page, limit } = req.query;
 
         // type checking
         const search = typeof q === 'string' ? q.trim() : '';
@@ -13,6 +13,14 @@ export const getAllLaptops = async (req: Request, res: Response) => {
         const categoryName = typeof category === 'string' ? category : '';
         const priceRange = typeof price === 'string' ? price : 'all';
         const ramRange = typeof ram === 'string' ? Number(ram) : 0;
+
+        // pagination
+        const pageNumber = typeof page === 'string' ? Number(page) : 1;
+        const limitNumber = typeof page === 'string' ? Number(limit) : 6;
+
+        const currentPage = Number.isInteger(pageNumber) && pageNumber > 0 ? pageNumber : 1;
+        const pageSize = Number.isInteger(limitNumber) && limitNumber > 0 ? Math.min(limitNumber, 100) : 6;
+        const offset = (currentPage - 1) * 6;
 
         // sql conditions and values
         const conditions: string[] = [];
@@ -67,6 +75,17 @@ export const getAllLaptops = async (req: Request, res: Response) => {
             conditions.push(`ram = $${values.length}`);
         }
 
+        // pagination
+        const whereClause = conditions.length > 0
+            ? ` WHERE ${conditions.join(' AND ')}`
+            : '';
+
+        const countSql = `SELECT COUNT(*) FROM laptops${whereClause}`;
+        const countResult = await pool.query(countSql, values);
+
+        const totalLaptops = Number(countResult.rows[0].count);
+        const totalPages = Math.ceil(totalLaptops / pageSize);
+
         // build sql query
         let sql = `SELECT * FROM laptops`;
 
@@ -75,6 +94,10 @@ export const getAllLaptops = async (req: Request, res: Response) => {
         }
 
         sql += ` ORDER BY ${sortBy} ${orderBy}`;
+
+        values.push(pageSize.toString(), offset.toString());
+
+        sql += ` LIMIT $${values.length - 1} OFFSET $${values.length}`;
 
         const result = await pool.query(sql, values);
 
@@ -106,6 +129,14 @@ export const getAllLaptops = async (req: Request, res: Response) => {
                 brands: brandsResult.rows.map((item) => item.brand),
                 categories: categoriesResult.rows.map((item) => item.category),
                 rams: ramsResult.rows.map((item) => item.ram)
+            },
+            pagination: {
+                currentPage,
+                pageSize,
+                totalLaptops,
+                totalPages,
+                hasNextPage: currentPage < totalPages,
+                hasPreviousPage: currentPage > 1
             }
         });
     }

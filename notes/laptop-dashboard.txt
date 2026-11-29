@@ -72,3 +72,7 @@ map(Number) converts every string in an array into a number
 
 8. Number.isFinite()
 Number.isFinite() checks whether a value is a valid, finite number.
+
+9. Math.Ceil
+Math.ceil() rounds a number upward to the nearest integer.
+Math.ceil(10 / 3); // 4
