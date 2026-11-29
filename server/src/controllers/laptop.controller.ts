@@ -3,7 +3,14 @@ import pool from "../config/db.postgresql.js"
 
 export const getAllLaptops = async (req: Request, res: Response) => {
     try {
-        const { q } = req.query;
+        const { q, sort, order } = req.query;
+
+        // searching
+        const search = typeof q === 'string' ? q.trim() : '';
+
+        // sorting
+        const sortBy = typeof sort === 'string' ? sort : 'created_at';
+        const orderBy = typeof order === 'string' ? order.toUpperCase() : 'DESC';
 
         let result;
 
@@ -12,13 +19,15 @@ export const getAllLaptops = async (req: Request, res: Response) => {
                 `SELECT * FROM laptops
                 WHERE name ILIKE $1
                     OR model ILIKE $1
-                    OR processor ILIKE $1`,
-                [`%${q}%`]
+                    OR processor ILIKE $1
+                    ORDER BY ${sortBy} ${orderBy}`,
+                [`%${search}%`]
             );
         }
         else {
             result = await pool.query(
-                `SELECT * FROM laptops`
+                `SELECT * FROM laptops
+                ORDER BY ${sortBy} ${orderBy}`
             );
         }
 

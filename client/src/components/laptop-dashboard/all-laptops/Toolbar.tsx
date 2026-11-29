@@ -18,6 +18,11 @@ export default function Toolbar({ laptops = [] }: ToolbarProps) {
     const brands = Array.from(new Set(laptops.map((laptop) => laptop.brand))).sort();
     const categories = Array.from(new Set(laptops.map((laptop) => laptop.category))).sort();
     const rams = Array.from(new Set(laptops.map((laptop) => laptop.ram))).sort((a, b) => a - b);
+    console.log(brands, 'brands');
+
+    const activeSort = searchParams.get('sort') && searchParams.get('order')
+        ? `${searchParams.get('sort')}-${searchParams.get('order')}`
+        : '';
 
     const updateQeury = (key: string, value: string) => {
         const current = new URLSearchParams(searchParams.toString());
@@ -27,6 +32,22 @@ export default function Toolbar({ laptops = [] }: ToolbarProps) {
         }
         else {
             current.set(key, value);
+        }
+
+        router.push(`/laptop-dashboard/all-laptops?${current.toString()}`);
+    }
+
+    const updateSort = (value: string) => {
+        const current = new URLSearchParams(searchParams.toString());
+
+        const [sort, order] = value.split('-');
+        if (sort && order) {
+            current.set('sort', sort);
+            current.set('order', order);
+        }
+        else {
+            current.delete('sort');
+            current.delete('order');
         }
 
         router.push(`/laptop-dashboard/all-laptops?${current.toString()}`);
@@ -68,10 +89,11 @@ export default function Toolbar({ laptops = [] }: ToolbarProps) {
 
                 <div>
                     <label className="mb-1.5 block text-xs font-medium text-purple-200/70">Sort By</label>
+
                     <select
-                        // value={sortBy}
-                        // onChange={(e) => setSortBy(e.target.value)}
-                        className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm text-purple-100 outline-none transition focus:border-fuchsia-300/40"
+                        value={activeSort}
+                        onChange={(e) => updateSort(e.target.value)}
+                        className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm text-purple-100 outline-none transition focus:border-fuchsia-300/40 [&_option]:bg-[#1e1635] [&_option]:text-purple-100"
                     >
                         <option value="">Default</option>
                         <option value="price-asc">Price: Low to High</option>
@@ -86,7 +108,7 @@ export default function Toolbar({ laptops = [] }: ToolbarProps) {
                     <select
                         // value={brand}
                         // onChange={(e) => setBrand(e.target.value)}
-                        className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm text-purple-100 outline-none transition focus:border-fuchsia-300/40"
+                        className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm text-purple-100 outline-none transition focus:border-fuchsia-300/40 [&_option]:bg-[#1e1635] [&_option]:text-purple-100"
                     >
                         <option value="all">All Brands</option>
                         {brands.map((item) => (
@@ -102,7 +124,7 @@ export default function Toolbar({ laptops = [] }: ToolbarProps) {
                     <select
                         // value={category}
                         // onChange={(e) => setCategory(e.target.value)}
-                        className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm text-purple-100 outline-none transition focus:border-fuchsia-300/40"
+                        className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm text-purple-100 outline-none transition focus:border-fuchsia-300/40 [&_option]:bg-[#1e1635] [&_option]:text-purple-100"
                     >
                         <option value="all">All Categories</option>
                         {categories.map((item) => (
@@ -118,7 +140,7 @@ export default function Toolbar({ laptops = [] }: ToolbarProps) {
                     <select
                         // value={priceRange}
                         // onChange={(e) => setPriceRange(e.target.value)}
-                        className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm text-purple-100 outline-none transition focus:border-fuchsia-300/40"
+                        className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm text-purple-100 outline-none transition focus:border-fuchsia-300/40 [&_option]:bg-[#1e1635] [&_option]:text-purple-100"
                     >
                         <option value="all">All Prices</option>
                         <option value="0-50000">Under ₹50,000</option>
@@ -132,7 +154,7 @@ export default function Toolbar({ laptops = [] }: ToolbarProps) {
                     <select
                         // value={ram}
                         // onChange={(e) => setRam(e.target.value)}
-                        className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm text-purple-100 outline-none transition focus:border-fuchsia-300/40"
+                        className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm text-purple-100 outline-none transition focus:border-fuchsia-300/40 [&_option]:bg-[#1e1635] [&_option]:text-purple-100"
                     >
                         <option value="all">All RAM</option>
                         {rams.map((item) => (
