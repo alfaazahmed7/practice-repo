@@ -57,3 +57,18 @@ Record<KeyType, ValueType> = Defines the types of object keys and values.
 
 When to use:
 When you need an object where multiple keys follow the same value type.
+
+6. Split array method
+split() is a JavaScript method that converts a string into an array based on a separator.
+
+const text = "Hello World Bro";
+const result = text.split(" ");
+console.log(result);
+
+["Hello", "World", "Bro"]
+
+7. map.(Number)
+map(Number) converts every string in an array into a number
+
+8. Number.isFinite()
+Number.isFinite() checks whether a value is a valid, finite number.

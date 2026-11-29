@@ -3,37 +3,110 @@ import pool from "../config/db.postgresql.js"
 
 export const getAllLaptops = async (req: Request, res: Response) => {
     try {
-        const { q, sort, order } = req.query;
+        const { q, sort, order, brand, category, price, ram } = req.query;
 
-        // searching
+        // type checking
         const search = typeof q === 'string' ? q.trim() : '';
-
-        // sorting
         const sortBy = typeof sort === 'string' ? sort : 'created_at';
         const orderBy = typeof order === 'string' ? order.toUpperCase() : 'DESC';
+        const brandName = typeof brand === 'string' ? brand : '';
+        const categoryName = typeof category === 'string' ? category : '';
+        const priceRange = typeof price === 'string' ? price : 'all';
+        const ramRange = typeof ram === 'string' ? Number(ram) : 0;
 
-        let result;
+        // sql conditions and values
+        const conditions: string[] = [];
+        const values: (string)[] = [];
 
-        if (q) {
-            result = await pool.query(
-                `SELECT * FROM laptops
-                WHERE name ILIKE $1
-                    OR model ILIKE $1
-                    OR processor ILIKE $1
-                    ORDER BY ${sortBy} ${orderBy}`,
-                [`%${search}%`]
-            );
+        // search
+        if (search) {
+            values.push(`%${search}%`);
+
+            conditions.push(`
+                    (
+                        name ILIKE $${values.length}
+                        OR model ILIKE $${values.length}
+                        OR processor ILIKE $${values.length}
+                    )
+                `);
         }
-        else {
-            result = await pool.query(
-                `SELECT * FROM laptops
-                ORDER BY ${sortBy} ${orderBy}`
-            );
+
+        // brand
+        if (brandName && brandName !== 'all') {
+            values.push(brandName);
+            conditions.push(`brand = $${values.length}`);
         }
+
+        // category
+        if (categoryName && categoryName !== 'all') {
+            values.push(categoryName);
+            conditions.push(`category = $${values.length}`);
+        }
+
+        // price
+        if (priceRange && priceRange !== 'all') {
+            const [minPrice, maxPrice] = priceRange.split('-').map(Number);
+
+            if (Number.isFinite(minPrice) && Number.isFinite(maxPrice)) {
+                values.push(minPrice.toString(), maxPrice.toString());
+
+                conditions.push(
+                    `price BETWEEN $${values.length - 1} AND $${values.length}`
+                );
+            }
+        }
+
+        if (priceRange === '100000+') {
+            values.push('100000');
+            conditions.push(`price > $${values.length}`);
+        }
+
+        // ram
+        if (Number.isFinite(ramRange) && ramRange > 0) {
+            values.push(ramRange.toString());
+            conditions.push(`ram = $${values.length}`);
+        }
+
+        // build sql query
+        let sql = `SELECT * FROM laptops`;
+
+        if (conditions.length > 0) {
+            sql += ` WHERE ${conditions.join(' AND ')}`;
+        }
+
+        sql += ` ORDER BY ${sortBy} ${orderBy}`;
+
+        const result = await pool.query(sql, values);
+
+        // Get all available brands
+        const brandsResult = await pool.query(
+            `SELECT DISTINCT brand FROM laptops
+            WHERE brand IS NOT NULL
+            ORDER BY brand`
+        );
+
+        // Get all available categories
+        const categoriesResult = await pool.query(
+            `SELECT DISTINCT category FROM laptops
+            WHERE category IS NOT NULL
+            ORDER BY category`
+        );
+
+        // Get all available RAM options
+        const ramsResult = await pool.query(
+            `SELECT DISTINCT ram FROM laptops
+            WHERE ram IS NOT NULL
+            ORDER BY ram`
+        );
 
         res.status(200).json({
             message: 'Laptops fetched successfully',
-            laptops: result.rows
+            laptops: result.rows,
+            filters: {
+                brands: brandsResult.rows.map((item) => item.brand),
+                categories: categoriesResult.rows.map((item) => item.category),
+                rams: ramsResult.rows.map((item) => item.ram)
+            }
         });
     }
     catch (error) {

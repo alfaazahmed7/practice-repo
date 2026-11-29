@@ -1,28 +1,31 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Laptop } from '@/types/laptop';
+import { Laptop, LaptopFilters } from '@/types/laptop';
 import { FiRefreshCw, FiSearch } from 'react-icons/fi';
 import { useRouter, useSearchParams } from 'next/navigation';
 
 type ToolbarProps = {
-    laptops?: Laptop[];
-};
+    filters: LaptopFilters;
+}
 
-export default function Toolbar({ laptops = [] }: ToolbarProps) {
+export default function Toolbar({ filters }: ToolbarProps) {
     const router = useRouter();
     const searchParams = useSearchParams();
 
     const [search, setSearch] = useState(searchParams.get('q') || '');
 
-    const brands = Array.from(new Set(laptops.map((laptop) => laptop.brand))).sort();
-    const categories = Array.from(new Set(laptops.map((laptop) => laptop.category))).sort();
-    const rams = Array.from(new Set(laptops.map((laptop) => laptop.ram))).sort((a, b) => a - b);
-    console.log(brands, 'brands');
+    const brands = filters.brands;
+    const categories = filters.categories;
+    const rams = filters.rams;
 
     const activeSort = searchParams.get('sort') && searchParams.get('order')
         ? `${searchParams.get('sort')}-${searchParams.get('order')}`
         : '';
+    const activeBrand = searchParams.get('brand') || '';
+    const activeCategory = searchParams.get('category') || '';
+    const activePrice = searchParams.get('price') || '';
+    const activeRam = searchParams.get('ram') || '';
 
     const updateQeury = (key: string, value: string) => {
         const current = new URLSearchParams(searchParams.toString());
@@ -95,7 +98,7 @@ export default function Toolbar({ laptops = [] }: ToolbarProps) {
                         onChange={(e) => updateSort(e.target.value)}
                         className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm text-purple-100 outline-none transition focus:border-fuchsia-300/40 [&_option]:bg-[#1e1635] [&_option]:text-purple-100"
                     >
-                        <option value="">Default</option>
+                        <option value="all">Default</option>
                         <option value="price-asc">Price: Low to High</option>
                         <option value="price-desc">Price: High to Low</option>
                         <option value="rating-desc">Rating: High to Low</option>
@@ -106,8 +109,8 @@ export default function Toolbar({ laptops = [] }: ToolbarProps) {
                 <div>
                     <label className="mb-1.5 block text-xs font-medium text-purple-200/70">Brand</label>
                     <select
-                        // value={brand}
-                        // onChange={(e) => setBrand(e.target.value)}
+                        value={activeBrand}
+                        onChange={(e) => updateQeury('brand', e.target.value)}
                         className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm text-purple-100 outline-none transition focus:border-fuchsia-300/40 [&_option]:bg-[#1e1635] [&_option]:text-purple-100"
                     >
                         <option value="all">All Brands</option>
@@ -122,8 +125,8 @@ export default function Toolbar({ laptops = [] }: ToolbarProps) {
                 <div>
                     <label className="mb-1.5 block text-xs font-medium text-purple-200/70">Category</label>
                     <select
-                        // value={category}
-                        // onChange={(e) => setCategory(e.target.value)}
+                        value={activeCategory}
+                        onChange={(e) => updateQeury('category', e.target.value)}
                         className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm text-purple-100 outline-none transition focus:border-fuchsia-300/40 [&_option]:bg-[#1e1635] [&_option]:text-purple-100"
                     >
                         <option value="all">All Categories</option>
@@ -138,22 +141,22 @@ export default function Toolbar({ laptops = [] }: ToolbarProps) {
                 <div>
                     <label className="mb-1.5 block text-xs font-medium text-purple-200/70">Price Range</label>
                     <select
-                        // value={priceRange}
-                        // onChange={(e) => setPriceRange(e.target.value)}
+                        value={activePrice}
+                        onChange={(e) => updateQeury('price', e.target.value)}
                         className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm text-purple-100 outline-none transition focus:border-fuchsia-300/40 [&_option]:bg-[#1e1635] [&_option]:text-purple-100"
                     >
                         <option value="all">All Prices</option>
                         <option value="0-50000">Under ₹50,000</option>
                         <option value="50000-100000">₹50,000 - ₹1,00,000</option>
-                        <option value="100000-999999">Above ₹1,00,000</option>
+                        <option value="100000+">Above ₹1,00,000</option>
                     </select>
                 </div>
 
                 <div>
                     <label className="mb-1.5 block text-xs font-medium text-purple-200/70">RAM</label>
                     <select
-                        // value={ram}
-                        // onChange={(e) => setRam(e.target.value)}
+                        value={activeRam}
+                        onChange={(e) => updateQeury('ram', e.target.value)}
                         className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm text-purple-100 outline-none transition focus:border-fuchsia-300/40 [&_option]:bg-[#1e1635] [&_option]:text-purple-100"
                     >
                         <option value="all">All RAM</option>

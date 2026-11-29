@@ -12,7 +12,10 @@ interface PageProps {
 const MyLaptopsPage = async ({ searchParams }: PageProps) => {
     const params = await searchParams;
     const queryString = new URLSearchParams(params as Record<string, string>).toString();
+    
     const laptops = (await getAllLaptops(queryString)).laptops;
+    const filters = (await getAllLaptops(queryString)).filters;
+    console.log(filters.rams);
 
     return (
         <div className="mx-auto max-w-7xl space-y-6">
@@ -27,7 +30,7 @@ const MyLaptopsPage = async ({ searchParams }: PageProps) => {
 
             <div className="flex flex-col gap-6 lg:flex-row">
                 <aside className="w-full shrink-0 lg:w-72">
-                    <Toolbar laptops={laptops} />
+                    <Toolbar filters={filters} />
                 </aside>
 
                 <section className="flex-1">

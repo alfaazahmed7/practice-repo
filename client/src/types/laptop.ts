@@ -25,5 +25,12 @@ export interface Laptop {
 
 export interface LaptopsResponse {
     message: string,
-    laptops: Laptop[]
+    laptops: Laptop[],
+    filters: LaptopFilters
+}
+
+export interface LaptopFilters {
+    brands: string[],
+    categories: string[],
+    rams: number[]
 }
