@@ -148,3 +148,34 @@ export const getAllLaptops = async (req: Request, res: Response) => {
         });
     }
 }
+
+export const getLaptopBySlug = async (req: Request, res: Response) => {
+    try {
+        const { slug } = req.params;
+
+        const result = await pool.query(
+            `SELECT * FROM laptops
+            WHERE slug = $1`,
+            [slug]
+        );
+
+        const laptop = result.rows[0];
+        if (!laptop) {
+            return res.status(404).json({
+                message: 'Laptop not found'
+            });
+        }
+
+        res.status(200).json({
+            message: 'Laptop retreive successfully',
+            laptop
+        });
+    }
+    catch (error) {
+        console.error('Laptop fetch failed with:', error);
+
+        return res.status(500).json({
+            message: 'Server error happened'
+        });
+    }
+}

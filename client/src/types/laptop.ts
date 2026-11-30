@@ -42,3 +42,8 @@ export interface LaptopFilters {
     categories: string[],
     rams: number[]
 }
+
+export interface LaptopResponse {
+    message: string,
+    laptop: Laptop
+}

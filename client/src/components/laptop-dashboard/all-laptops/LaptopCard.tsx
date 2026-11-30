@@ -1,6 +1,7 @@
 import { Laptop } from '@/types/laptop';
+import Link from 'next/link';
 import { FaStar } from 'react-icons/fa';
-import { FiCpu, FiHardDrive, FiMonitor, FiZap } from 'react-icons/fi';
+import { FiArrowRight, FiCpu, FiHardDrive, FiMonitor, FiZap } from 'react-icons/fi';
 
 type LaptopCardProps = {
     laptop: Laptop;
@@ -43,8 +44,8 @@ export default function LaptopCard({ laptop }: LaptopCardProps) {
                 </span>
                 <span
                     className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ${laptop.stock && laptop.stock > 0
-                            ? 'bg-emerald-400/10 text-emerald-300'
-                            : 'bg-rose-400/10 text-rose-300'
+                        ? 'bg-emerald-400/10 text-emerald-300'
+                        : 'bg-rose-400/10 text-rose-300'
                         }`}
                 >
                     <span
@@ -57,7 +58,7 @@ export default function LaptopCard({ laptop }: LaptopCardProps) {
 
             <div className="my-4 h-px w-full bg-white/10" />
 
-            <dl className="grid grid-cols-2 gap-x-4 gap-y-3">
+            <dl className="grid grid-cols-2 gap-x-4 gap-y-3 mb-3">
                 {specs.map((spec) => {
                     const Icon = spec.icon;
                     return (
@@ -73,6 +74,14 @@ export default function LaptopCard({ laptop }: LaptopCardProps) {
                     );
                 })}
             </dl>
+
+            <Link
+                href={`/laptop-dashboard/all-laptops/${laptop.slug}`}
+                className="mt-auto inline-flex w-full items-center justify-center gap-2 rounded-xl border border-fuchsia-300/40 bg-gradient-to-r from-fuchsia-500/20 to-purple-500/20 px-4 py-2.5 text-sm font-semibold text-fuchsia-200 transition-all hover:from-fuchsia-500/30 hover:to-purple-500/30 hover:text-white"
+            >
+                View Details
+                <FiArrowRight className="h-4 w-4" />
+            </Link>
         </article>
     );
 }

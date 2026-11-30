@@ -23,7 +23,6 @@ const MyLaptopsPage = async ({ searchParams }: PageProps) => {
     const laptops = (await getAllLaptops(queryString)).laptops;
     const filters = (await getAllLaptops(queryString)).filters;
     const pagination = (await getAllLaptops(queryString)).pagination;
-    console.log(pagination);
 
     return (
         <div className="mx-auto max-w-7xl space-y-6">

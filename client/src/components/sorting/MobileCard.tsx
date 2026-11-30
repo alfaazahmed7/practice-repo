@@ -1,6 +1,6 @@
 "use client";
 
-import { Mobile } from "@/types/Mobile";
+import { Mobile } from "@/types/mobile";
 import { FaStar } from "react-icons/fa";
 
 type MobileCardProps = {
