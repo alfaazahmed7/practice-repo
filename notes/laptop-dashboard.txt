@@ -82,3 +82,6 @@ ON DELETE CASCADE means when a parent record is deleted, PostgreSQL automaticall
 
 11. RETURNING
 PostgreSQL doesn't return the inserted row by default. use 'RETURNING *'
+
+12.
+In Express, define specific routes before dynamic parameter routes when they share the same path structure.

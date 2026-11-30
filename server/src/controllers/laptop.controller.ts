@@ -211,3 +211,35 @@ export const createLaptopReview = async (req: Request, res: Response) => {
         });
     }
 }
+
+export const getSingleLaptopReviews = async (req: Request, res: Response) => {
+    try {
+        const { laptopId } = req.params;
+        if (!laptopId) {
+            return res.status(400).json({
+                message: 'Laptop id is required'
+            });
+        }
+
+        const result = await pool.query(
+            `SELECT * FROM laptop_reviews
+            WHERE laptop_id = $1
+            ORDER BY created_at DESC`,
+            [laptopId]
+        );
+
+        const reviews = result.rows;
+
+        return res.status(200).json({
+            message: 'Laptop reviews fetched successfully',
+            reviews
+        });
+    }
+    catch (error) {
+        console.error('Laptop reviews fetching failed with:', error);
+
+        return res.status(500).json({
+            message: 'Server error happened'
+        });
+    }
+};

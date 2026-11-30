@@ -1,7 +1,10 @@
-import { getLaptopBySlug, createLaptopReview } from '@/services/laptop.services';
-import { Laptop } from '@/types/laptop';
+import ReviewSection from '@/components/laptop-dashboard/all-laptops/slug/ReviewSection';
+import { getMe } from '@/services/auth.server.services';
+import { createLaptopReview, getLaptopBySlug, getSingleLaptopReviews } from '@/services/laptop.services';
+import { Laptop, Review } from '@/types/laptop';
 import Link from 'next/link';
-import { FaStar, FaRegStar } from 'react-icons/fa';
+import { CiSaveDown2 } from 'react-icons/ci';
+import { FaRegStar, FaStar } from 'react-icons/fa';
 import {
     FiArrowLeft,
     FiBattery,
@@ -13,9 +16,6 @@ import {
     FiRefreshCw,
     FiZap,
 } from 'react-icons/fi';
-import { CiSaveDown2 } from 'react-icons/ci';
-import { getMe } from '@/services/auth.server.services';
-import ReviewSection from '@/components/laptop-dashboard/all-laptops/slug/ReviewSection';
 
 interface PageProps {
     params: Promise<{ slug: string }>;
@@ -60,6 +60,15 @@ const LaptopDetailsPage = async ({ params }: PageProps) => {
         userEmail = user?.user?.email ?? null;
     } catch {
         userEmail = null;
+    }
+
+    let reviews: Review[] = [];
+    let reviewsError: string | null = null;
+    try {
+        const reviewsResponse = await getSingleLaptopReviews(laptop.id);
+        reviews = reviewsResponse?.reviews ?? [];
+    } catch (err) {
+        reviewsError = (err as Error)?.message || 'Failed to load reviews. Please try again.';
     }
 
     const specs = [
@@ -238,7 +247,13 @@ const LaptopDetailsPage = async ({ params }: PageProps) => {
             </section>
 
             {/* Customer Reviews */}
-            <ReviewSection laptopId={laptop.id} userEmail={userEmail} submitReview={submitReview} />
+            <ReviewSection
+                laptopId={laptop.id}
+                userEmail={userEmail}
+                submitReview={submitReview}
+                reviews={reviews}
+                reviewsError={reviewsError}
+            />
         </div>
     );
 };

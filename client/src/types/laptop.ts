@@ -54,13 +54,20 @@ export interface LaptopReviewData {
     review: string
 }
 
+export interface Review {
+    id: string,
+    email: string,
+    laptop_id: string,
+    review: string,
+    created_at: string
+}
+
 export interface LaptopReviewResponse {
     message: string,
-    review: {
-        id: string,
-        email: string,
-        laptop_id: string,
-        review: string,
-        created_at: string
-    }
+    review: Review
+}
+
+export interface AllLaptopReviewsResponse {
+    message: string,
+    reviews: Review[]
 }
