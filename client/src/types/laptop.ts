@@ -47,3 +47,20 @@ export interface LaptopResponse {
     message: string,
     laptop: Laptop
 }
+
+export interface LaptopReviewData {
+    email: string,
+    laptopId: string,
+    review: string
+}
+
+export interface LaptopReviewResponse {
+    message: string,
+    review: {
+        id: string,
+        email: string,
+        laptop_id: string,
+        review: string,
+        created_at: string
+    }
+}

@@ -1,5 +1,5 @@
 import { getToken } from "@/lib/getToken";
-import { LaptopResponse, LaptopsResponse } from "@/types/laptop";
+import { LaptopResponse, LaptopReviewData, LaptopReviewResponse, LaptopsResponse } from "@/types/laptop";
 
 const baseUrl = process.env.NEXT_PUBLIC_SERVER_URL;
 
@@ -36,6 +36,28 @@ export const getLaptopBySlug = async (slug: string): Promise<LaptopResponse> => 
 
     if (!res.ok) {
         throw new Error(`Laptop fetched failed with:${res.status}`);
+    }
+
+    return data;
+}
+
+export const createLaptopReview = async (reviewData: LaptopReviewData): Promise<LaptopReviewResponse> => {
+    const token = await getToken();
+
+    const res = await fetch(`${baseUrl}/api/laptops/create-review`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            authorization: `Bearer ${token}`
+        },
+        credentials: 'include',
+        body: JSON.stringify(reviewData)
+    });
+
+    const data = await res.json();
+
+    if (!res.ok) {
+        throw new Error(`Creating laptop reivew failed with: ${res.status}`);
     }
 
     return data;

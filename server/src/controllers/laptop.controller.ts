@@ -179,3 +179,35 @@ export const getLaptopBySlug = async (req: Request, res: Response) => {
         });
     }
 }
+
+export const createLaptopReview = async (req: Request, res: Response) => {
+    try {
+        const { email, laptopId, review, } = req.body;
+        if (!email || !laptopId || !review) {
+            return res.status(400).json({
+                message: 'Email, laptopId, and review are required '
+            });
+        }
+
+        const result = await pool.query(
+            `INSERT INTO laptop_reviews(email, laptop_id, review)
+            VALUES($1, $2, $3)
+            RETURNING *`,
+            [email, laptopId, review]
+        );
+
+        const laptopReview = result.rows[0];
+
+        res.status(201).json({
+            message: 'Laptop review created successfully',
+            review: laptopReview
+        });
+    }
+    catch (error) {
+        console.error('Creating laptop review failed with:', error);
+
+        return res.status(500).json({
+            message: 'Server error happened'
+        });
+    }
+}

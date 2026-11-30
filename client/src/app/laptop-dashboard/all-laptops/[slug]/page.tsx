@@ -1,4 +1,4 @@
-import { getLaptopBySlug } from '@/services/laptop.services';
+import { getLaptopBySlug, createLaptopReview } from '@/services/laptop.services';
 import { Laptop } from '@/types/laptop';
 import Link from 'next/link';
 import { FaStar, FaRegStar } from 'react-icons/fa';
@@ -13,8 +13,9 @@ import {
     FiRefreshCw,
     FiZap,
 } from 'react-icons/fi';
-import { MdRateReview } from 'react-icons/md';
 import { CiSaveDown2 } from 'react-icons/ci';
+import { getMe } from '@/services/auth.server.services';
+import ReviewSection from '@/components/laptop-dashboard/all-laptops/slug/ReviewSection';
 
 interface PageProps {
     params: Promise<{ slug: string }>;
@@ -53,6 +54,14 @@ const LaptopDetailsPage = async ({ params }: PageProps) => {
     const rating = laptop.rating != null ? Number(laptop.rating) : 0;
     const filledStars = Math.round(rating);
 
+    let userEmail: string | null = null;
+    try {
+        const user = await getMe();
+        userEmail = user?.user?.email ?? null;
+    } catch {
+        userEmail = null;
+    }
+
     const specs = [
         { label: 'Processor', value: laptop.processor, icon: FiCpu },
         { label: 'RAM', value: `${laptop.ram} GB`, icon: FiZap },
@@ -64,6 +73,23 @@ const LaptopDetailsPage = async ({ params }: PageProps) => {
         { label: 'Weight', value: `${laptop.weight} kg`, icon: FiBox },
         { label: 'Operating System', value: laptop.operating_system, icon: FiLayers },
     ];
+
+    async function submitReview(formData: FormData): Promise<{ success: boolean; message: string }> {
+        'use server';
+        const review = String(formData.get('review') ?? '').trim();
+        if (!review) {
+            return { success: false, message: 'Review cannot be empty.' };
+        }
+        if (!userEmail) {
+            return { success: false, message: 'You must be logged in to submit a review.' };
+        }
+        try {
+            await createLaptopReview({ email: userEmail, laptopId: laptop!.id, review });
+            return { success: true, message: 'Review published successfully.' };
+        } catch (err) {
+            return { success: false, message: (err as Error)?.message || 'Failed to publish review. Please try again.' };
+        }
+    }
 
     return (
         <div className="mx-auto max-w-7xl space-y-6">
@@ -102,8 +128,8 @@ const LaptopDetailsPage = async ({ params }: PageProps) => {
                         </span>
                         <span
                             className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ${laptop.stock && laptop.stock > 0
-                                    ? 'bg-emerald-400/10 text-emerald-300'
-                                    : 'bg-rose-400/10 text-rose-300'
+                                ? 'bg-emerald-400/10 text-emerald-300'
+                                : 'bg-rose-400/10 text-rose-300'
                                 }`}
                         >
                             <span
@@ -134,15 +160,8 @@ const LaptopDetailsPage = async ({ params }: PageProps) => {
                         {laptop.description}
                     </p>
 
-                    {/* Review & Bookmark UI-only actions */}
+                    {/* Bookmark UI-only action */}
                     <div className="mt-6 flex flex-wrap gap-3">
-                        <button
-                            type="button"
-                            className="inline-flex items-center gap-2 rounded-xl border border-fuchsia-300/40 bg-fuchsia-400/10 px-4 py-2.5 text-sm font-semibold text-fuchsia-200 transition-all hover:bg-fuchsia-400/20 hover:text-white"
-                        >
-                            <MdRateReview className="h-4 w-4" />
-                            Write a Review
-                        </button>
                         <button
                             type="button"
                             className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm font-semibold text-purple-100/80 transition-all hover:bg-white/10 hover:text-white"
@@ -217,6 +236,9 @@ const LaptopDetailsPage = async ({ params }: PageProps) => {
                     })}
                 </div>
             </section>
+
+            {/* Customer Reviews */}
+            <ReviewSection laptopId={laptop.id} userEmail={userEmail} submitReview={submitReview} />
         </div>
     );
 };

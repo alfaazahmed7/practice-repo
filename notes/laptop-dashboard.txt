@@ -76,3 +76,9 @@ Number.isFinite() checks whether a value is a valid, finite number.
 9. Math.Ceil
 Math.ceil() rounds a number upward to the nearest integer.
 Math.ceil(10 / 3); // 4
+
+10. ON DELETE CASCADE
+ON DELETE CASCADE means when a parent record is deleted, PostgreSQL automatically deletes its related child records.
+
+11. RETURNING
+PostgreSQL doesn't return the inserted row by default. use 'RETURNING *'
