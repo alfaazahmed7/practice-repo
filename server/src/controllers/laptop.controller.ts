@@ -343,3 +343,34 @@ export const getUserLaptops = async (req: Request, res: Response) => {
         });
     }
 }
+
+export const getUserReviews = async (req: Request, res: Response) => {
+    try {
+        const userEmail = req.params.userEmail;
+        if (!userEmail) {
+            return res.status(404).json({
+                message: 'User not found'
+            });
+        }
+
+        const result = await pool.query(
+            `SELECT * FROM laptop_reviews
+            WHERE email = $1`,
+            [userEmail]
+        );
+
+        const reviews = result.rows;
+
+        res.status(200).json({
+            message: 'User reviews fetch successfully',
+            reviews
+        });
+    }
+    catch (error) {
+        console.error('User reviews fetch failed with:', error);
+
+        return res.status(500).json({
+            message: 'Server error happened'
+        });
+    }
+}

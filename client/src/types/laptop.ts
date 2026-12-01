@@ -81,3 +81,8 @@ export interface UserLaptopsResponse {
     message: string,
     laptops: Laptop[]
 }
+
+export interface UserReviewsResponse {
+    message: string,
+    reviews: Review[]
+}

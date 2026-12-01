@@ -4,8 +4,6 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 import type { ComponentType } from 'react';
-import { CgProfile } from 'react-icons/cg';
-import { CiSaveDown2 } from 'react-icons/ci';
 import {
     FiHome,
     FiMenu,
@@ -28,9 +26,7 @@ const navItems: NavItem[] = [
     { label: 'Add Laptop', href: '/laptop-dashboard/add-laptop', icon: IoMdAdd },
     { label: 'All Laptops', href: '/laptop-dashboard/all-laptops', icon: PiLaptopBold },
     { label: 'My Laptops', href: '/laptop-dashboard/my-laptops', icon: IoLaptop },
-    { label: 'My Reviews', href: '/laptop-dashboard/my-reviews', icon: MdRateReview  },
-    { label: 'Saved Laptops', href: '/laptop-dashboard/saved-laptops', icon: CiSaveDown2 },
-    { label: 'Profile', href: '/laptop-dashboard/profile', icon: CgProfile },
+    { label: 'My Reviews', href: '/laptop-dashboard/my-reviews', icon: MdRateReview  }
 ];
 
 const isActive = (pathname: string, href: string) =>
