@@ -1,4 +1,4 @@
-import { CustomJwtPayload } from "../middlewares/auth.middlewares.ts";
+import { CustomJwtPayload } from "./auth.ts";
 
 declare global {
     namespace Express {
@@ -8,4 +8,4 @@ declare global {
     }
 }
 
-export {};
+export { };

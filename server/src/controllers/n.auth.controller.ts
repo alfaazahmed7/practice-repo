@@ -164,6 +164,7 @@ export const getMe = async (req: Request, res: Response) => {
             success: true,
             message: 'User fetched successfully',
             user: {
+                id: user.id,
                 name: user.name,
                 email: user.email
             }

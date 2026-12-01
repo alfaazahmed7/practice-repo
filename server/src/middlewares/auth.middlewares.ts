@@ -1,10 +1,6 @@
 import { Request, Response, NextFunction } from "express";
 import jwt from "jsonwebtoken";
-
-export interface CustomJwtPayload {
-    id: string;
-    email?: string;
-}
+import { CustomJwtPayload } from "../types/auth.js";
 
 export const protect = (req: Request, res: Response, next: NextFunction) => {
     try {

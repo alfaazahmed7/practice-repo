@@ -1,5 +1,5 @@
 import { getToken } from "@/lib/getToken";
-import { AllLaptopReviewsResponse, LaptopResponse, LaptopReviewData, LaptopReviewResponse, LaptopsResponse } from "@/types/laptop";
+import { CreateLaptopReponse, Laptop, LaptopResponse, LaptopReviewData, LaptopReviewResponse, LaptopsResponse, SingleLaptopReviewsResponse } from "@/types/laptop";
 
 const baseUrl = process.env.NEXT_PUBLIC_SERVER_URL;
 
@@ -63,7 +63,7 @@ export const createLaptopReview = async (reviewData: LaptopReviewData): Promise<
     return data;
 }
 
-export const getSingleLaptopReviews = async (laptopId: string): Promise<AllLaptopReviewsResponse> => {
+export const getSingleLaptopReviews = async (laptopId: string): Promise<SingleLaptopReviewsResponse> => {
     const token = await getToken();
 
     const res = await fetch(`${baseUrl}/api/laptops/reviews/${laptopId}`, {
@@ -77,6 +77,28 @@ export const getSingleLaptopReviews = async (laptopId: string): Promise<AllLapto
 
     if (!res.ok) {
         throw new Error(`Laptops reviews fetch failed with: ${res.status}`)
+    }
+
+    return data;
+}
+
+export const createLaptop = async (laptopData: Laptop): Promise<CreateLaptopReponse> => {
+    const token = await getToken();
+
+    const res = await fetch(`${baseUrl}/api/laptops/create-laptop`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            authorization: `Bearer ${token}`
+        },
+        credentials: 'include',
+        body: JSON.stringify(laptopData)
+    });
+
+    const data = await res.json();
+
+    if (!res.ok) {
+        throw new Error(data?.message || `Laptop creation failed with: ${res.status}`);
     }
 
     return data;

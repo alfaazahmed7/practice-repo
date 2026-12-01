@@ -243,3 +243,72 @@ export const getSingleLaptopReviews = async (req: Request, res: Response) => {
         });
     }
 };
+
+export const createLaptop = async (req: Request, res: Response) => {
+    try {
+        const {
+            name,
+            slug,
+            brand,
+            model,
+            price,
+            processor,
+            ram,
+            storage,
+            gpu,
+            display,
+            refresh_rate,
+            battery,
+            weight,
+            operating_system,
+            description,
+            stock,
+            rating,
+            category,
+            is_featured
+        } = req.body;
+
+        const userId = req.user?.id;
+        if (!userId) {
+            return res.status(400).json({
+                message: 'You must be logged in to create a laptop.'
+            });
+        }
+
+        if (!name || !slug || !brand || !model || !price) {
+            return res.status(400).json({
+                message: 'Required laptop fields are missing'
+            });
+        }
+
+        const result = await pool.query(
+            `INSERT INTO user_created_laptops (
+                user_id, name, slug, brand, model, price, processor, ram, storage,
+                gpu, display, refresh_rate, battery, weight, operating_system,
+                description, stock, rating, category, is_featured
+            )
+            VALUES (
+                $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13,
+                $14, $15, $16, $17, $18, $19, $20
+            )
+            RETURNING *`,
+            [
+                userId, name, slug, brand, model, price, processor, ram, storage, gpu, display, refresh_rate, battery, weight, operating_system, description, stock, rating, category, is_featured
+            ]
+        );
+
+        const laptop = result.rows[0];
+
+        res.status(201).json({
+            message: 'Laptop created successfully',
+            laptop
+        });
+    }
+    catch (error) {
+        console.error('Laptop creation failed with:', error);
+
+        return res.status(500).json({
+            message: 'Server error happened'
+        });
+    }
+}

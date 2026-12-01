@@ -67,7 +67,12 @@ export interface LaptopReviewResponse {
     review: Review
 }
 
-export interface AllLaptopReviewsResponse {
+export interface SingleLaptopReviewsResponse {
     message: string,
     reviews: Review[]
+}
+
+export interface CreateLaptopReponse {
+    message: string,
+    laptop: Laptop
 }
