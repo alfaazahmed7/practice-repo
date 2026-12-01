@@ -76,3 +76,8 @@ export interface CreateLaptopReponse {
     message: string,
     laptop: Laptop
 }
+
+export interface UserLaptopsResponse {
+    message: string,
+    laptops: Laptop[]
+}

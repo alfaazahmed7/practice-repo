@@ -1,5 +1,5 @@
 import { getToken } from "@/lib/getToken";
-import { CreateLaptopReponse, Laptop, LaptopResponse, LaptopReviewData, LaptopReviewResponse, LaptopsResponse, SingleLaptopReviewsResponse } from "@/types/laptop";
+import { CreateLaptopReponse, Laptop, LaptopResponse, LaptopReviewData, LaptopReviewResponse, LaptopsResponse, SingleLaptopReviewsResponse, UserLaptopsResponse } from "@/types/laptop";
 
 const baseUrl = process.env.NEXT_PUBLIC_SERVER_URL;
 
@@ -99,6 +99,25 @@ export const createLaptop = async (laptopData: Laptop): Promise<CreateLaptopRepo
 
     if (!res.ok) {
         throw new Error(data?.message || `Laptop creation failed with: ${res.status}`);
+    }
+
+    return data;
+}
+
+export const getUserLaptops = async (): Promise<UserLaptopsResponse> => {
+    const token = await getToken();
+
+    const res = await fetch(`${baseUrl}/api/laptops/user-laptops`, {
+        headers: {
+            authorization: `Bearer ${token}`
+        },
+        credentials: 'include'
+    });
+
+    const data = await res.json();
+
+    if (!res.ok) {
+        throw new Error(`Fetching user laptops failed with: ${res.status}`);
     }
 
     return data;

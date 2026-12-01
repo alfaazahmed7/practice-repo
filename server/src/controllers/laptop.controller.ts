@@ -312,3 +312,34 @@ export const createLaptop = async (req: Request, res: Response) => {
         });
     }
 }
+
+export const getUserLaptops = async (req: Request, res: Response) => {
+    try {
+        const userId = req.user?.id;
+        if (!userId) {
+            return res.status(404).json({
+                message: 'User not found'
+            });
+        }
+
+        const result = await pool.query(
+            `SELECT * FROM user_created_laptops
+            WHERE user_id = $1`,
+            [userId]
+        );
+
+        const laptops = result.rows;
+
+        res.status(200).json({
+            message: 'User laptops fetch successfully',
+            laptops
+        });
+    }
+    catch (error) {
+        console.error('User laptops fetching failed with:', error);
+
+        return res.status(500).json({
+            message: 'Server error happened'
+        });
+    }
+}
